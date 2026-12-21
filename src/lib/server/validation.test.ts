@@ -59,10 +59,10 @@ describe('parseApplicationForm', () => {
 		expect(uploads[0]).toMatchObject({ kind: 'resume', filename: name });
 	});
 
-	it('only accepts PDFs for the application', async () => {
-		const application_file = new File(['PK\x03\x04'], 'app.docx');
-		const { errors } = await parseApplicationForm(form({ application_file }));
-		expect(errors.application_file).toContain('.pdf');
+	it('only accepts PDFs for the job posting', async () => {
+		const posting_file = new File(['PK\x03\x04'], 'posting.docx');
+		const { errors } = await parseApplicationForm(form({ posting_file }));
+		expect(errors.posting_file).toContain('.pdf');
 	});
 
 	it('rejects files whose content does not match the extension', async () => {
@@ -80,9 +80,9 @@ describe('parseApplicationForm', () => {
 	it('prefers a new upload over a removal of the same file', async () => {
 		const resume_file = new File(['%PDF-'], 'cv.pdf');
 		const parsed = await parseApplicationForm(
-			form({ resume_file, remove_resume: 'on', remove_application: 'on' })
+			form({ resume_file, remove_resume: 'on', remove_posting: 'on' })
 		);
 		expect(parsed.uploads).toHaveLength(1);
-		expect(parsed.removals).toEqual(['application']);
+		expect(parsed.removals).toEqual(['posting']);
 	});
 });

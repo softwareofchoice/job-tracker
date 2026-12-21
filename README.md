@@ -1,7 +1,7 @@
 # job-tracker
 
 A SvelteKit app for tracking job applications, backed by Postgres. Each application has a job title, company,
-application date, posting URL, a PDF of the application, and the resume used (PDF, DOC, DOCX, ODT or RTF).
+application date, posting URL, a PDF of the job posting, and the resume used (PDF, DOC, DOCX, ODT or RTF).
 
 Uploaded files (up to 10 MB each) are stored in Postgres, so backing up the database backs up everything.
 
@@ -53,7 +53,7 @@ With any other Postgres, using the same user the app connects as:
 cat db/migrations/*.sql | psql "postgres://jobtracker:jobtracker@localhost:5432/jobtracker" -v ON_ERROR_STOP=1 -1
 ```
 
-To change the schema, add a new file such as `002_add_status.sql` rather than editing an existing one, which will not
+To change the schema, add a new file such as `003_add_status.sql` rather than editing an existing one, which will not
 run again on databases that already have it. Write it so it can safely run twice, because it may be run both by hand
 and by the app:
 

@@ -1,11 +1,11 @@
-export const FILE_KINDS = ['application', 'resume'] as const;
+export const FILE_KINDS = ['posting', 'resume'] as const;
 export type FileKind = (typeof FILE_KINDS)[number];
 
 export const MAX_FILE_MB = 10;
 
 /** `accept` lists for the file inputs. The server enforces the same extensions. */
 export const ACCEPT: Record<FileKind, string[]> = {
-	application: ['.pdf'],
+	posting: ['.pdf'],
 	resume: ['.pdf', '.doc', '.docx', '.odt', '.rtf']
 };
 
@@ -20,10 +20,10 @@ export interface ApplicationFields {
 export interface Application extends ApplicationFields {
 	id: number;
 	/** Filenames, or null when nothing has been uploaded. */
-	application_file: string | null;
+	posting_file: string | null;
 	resume_file: string | null;
 }
 
 export type FieldErrors = Partial<
-	Record<keyof ApplicationFields | 'application_file' | 'resume_file', string>
+	Record<keyof ApplicationFields | 'posting_file' | 'resume_file', string>
 >;

@@ -121,11 +121,11 @@
 	{@render textField('company_name', 'Company', 'text', true)}
 	{@render textField('applied_on', 'Application date', 'date', true)}
 	{@render textField('url', 'Application URL', 'url', false, 'https://')}
-	{@render fileField('application', 'Application PDF')}
+	{@render fileField('posting', 'Job posting PDF')}
 	{@render fileField('resume', 'Resume used')}
 
 	<div class="actions">
-		<button class="button" disabled={saving || tooLarge.application || tooLarge.resume}>
+		<button class="button" disabled={saving || tooLarge.posting || tooLarge.resume}>
 			{saving ? 'Saving…' : 'Save application'}
 		</button>
 		<a href="/">Cancel</a>

@@ -56,8 +56,8 @@
 						<th>Job title</th>
 						<th>Company</th>
 						<th>Applied</th>
-						<th>Posting</th>
-						<th>Application</th>
+						<th>URL</th>
+						<th>Job posting PDF</th>
 						<th>Resume</th>
 					</tr>
 				</thead>
@@ -74,7 +74,7 @@
 									</a>
 								{:else}–{/if}
 							</td>
-							{#each [{ kind: 'application', name: app.application_file }, { kind: 'resume', name: app.resume_file }] as file (file.kind)}
+							{#each [{ kind: 'posting', name: app.posting_file }, { kind: 'resume', name: app.resume_file }] as file (file.kind)}
 								<td>
 									{#if file.name}
 										<a

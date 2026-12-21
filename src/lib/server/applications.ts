@@ -17,9 +17,9 @@ export const isSort = (value: string | null): value is Sort =>
 const selectApplications = sql`
 	SELECT a.id, a.job_title, a.company_name, a.applied_on::text AS applied_on,
 		coalesce(a.url, '') AS url,
-		app.filename AS application_file, res.filename AS resume_file
+		post.filename AS posting_file, res.filename AS resume_file
 	FROM applications a
-	LEFT JOIN application_files app ON app.application_id = a.id AND app.kind = 'application'
+	LEFT JOIN application_files post ON post.application_id = a.id AND post.kind = 'posting'
 	LEFT JOIN application_files res ON res.application_id = a.id AND res.kind = 'resume'
 `;
 
