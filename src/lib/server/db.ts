@@ -3,7 +3,7 @@ import { DATABASE_URL } from '$app/env/private';
 
 export const sql = postgres(DATABASE_URL, { onnotice: () => {} });
 
-const migrations = import.meta.glob<string>('./migrations/*.sql', {
+const migrations = import.meta.glob<string>('/db/migrations/*.sql', {
 	query: '?raw',
 	import: 'default',
 	eager: true

@@ -38,8 +38,30 @@ must match the address in your browser, or saving forms is rejected.
 
 ## Database
 
-Tables are created automatically at startup. To change the schema, add a numbered file such as `002_status.sql` to
-`src/lib/server/migrations`; each file runs once, in order.
+The schema lives in numbered SQL files in `db/migrations`. The app runs any new ones at startup, in order, and records
+them in the `schema_migrations` table, so normally there is nothing to do.
+
+To initialize or update the database yourself, run the files with `psql`. With the Compose database:
+
+```bash
+cat db/migrations/*.sql | docker compose exec -T db psql -U jobtracker -d jobtracker -v ON_ERROR_STOP=1 -1
+```
+
+With any other Postgres, using the same user the app connects as:
+
+```bash
+cat db/migrations/*.sql | psql "postgres://jobtracker:jobtracker@localhost:5432/jobtracker" -v ON_ERROR_STOP=1 -1
+```
+
+To change the schema, add a new file such as `002_add_status.sql` rather than editing an existing one, which will not
+run again on databases that already have it. Write it so it can safely run twice, because it may be run both by hand
+and by the app:
+
+```sql
+ALTER TABLE applications ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'applied';
+```
+
+Do not put `BEGIN` or `COMMIT` in these files; both methods already run them in a transaction.
 
 Back up and restore:
 
