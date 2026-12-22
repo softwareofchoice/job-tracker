@@ -3,7 +3,7 @@
 	import { enhance } from '$app/forms';
 	import { refreshAll } from '$app/navigation';
 	import HideButton from '#lib/HideButton.svelte';
-	import { SHOW, describeJob, describeScan, trackUrl, type Show } from '#lib/listings.js';
+	import { SHOW, SORT, describeJob, describeScan, trackUrl, type Show } from '#lib/listings.js';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -11,7 +11,7 @@
 	const scan = $derived(data.status.scan);
 	const scanning = $derived(scan?.status === 'running');
 	// Kept in form addresses, so the same list is shown afterwards without JavaScript too.
-	const query = $derived(new URLSearchParams({ show: data.show, q: data.search }));
+	const query = $derived(new URLSearchParams({ show: data.show, sort: data.sort, q: data.search }));
 
 	$effect(() => {
 		if (!scanning) return;
@@ -49,14 +49,14 @@
 
 <nav aria-label="Jobs">
 	{#each Object.entries(SHOW) as [show, label] (show)}
-		<a href="/jobs?show={show}" aria-current={show === data.show ? 'page' : undefined}>
+		<a href="/jobs?show={show}&sort={data.sort}" aria-current={show === data.show ? 'page' : undefined}>
 			{label}{show === ('new' satisfies Show) ? ` (${data.status.new_jobs})` : ''}
 		</a>
 	{/each}
 </nav>
 
 {#if data.show === 'new'}
-	<p class="muted">Found in the last 24 hours, best fit first.</p>
+	<p class="muted">Found in the last 24 hours.</p>
 {:else if data.show === 'closed'}
 	<p class="muted">Closed, or no longer matching your settings.</p>
 {/if}
@@ -69,11 +69,21 @@
 		placeholder="Search title, company or location"
 		aria-label="Search title, company or location"
 	/>
+	<select
+		name="sort"
+		value={data.sort}
+		aria-label="Sort by"
+		onchange={(event) => event.currentTarget.form?.requestSubmit()}
+	>
+		{#each Object.entries(SORT) as [sort, label] (sort)}
+			<option value={sort}>{label}</option>
+		{/each}
+	</select>
 	<input type="hidden" name="show" value={data.show} />
 	<button class="button secondary">Search</button>
 	<span class="muted">
 		{#if data.total > data.jobs.length}
-			Best {data.jobs.length} of {data.total} jobs
+			{data.sort === 'newest' ? 'Newest' : 'Best'} {data.jobs.length} of {data.total} jobs
 		{:else}
 			{data.total} {data.total === 1 ? 'job' : 'jobs'}
 		{/if}
@@ -178,6 +188,9 @@
 	}
 	.filters input {
 		flex: 1 1 14rem;
+	}
+	.filters select {
+		width: auto;
 	}
 	.empty {
 		padding: 2.5rem 1.5rem;

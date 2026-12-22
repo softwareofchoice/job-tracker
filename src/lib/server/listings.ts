@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { JOB_LISTINGS_URL } from '$app/env/private';
-import type { JobDetail, JobsPipeTotals, JobSummary, Show, Status } from '#lib/listings.js';
+import type { JobDetail, JobsPipeTotals, JobSummary, Show, Sort, Status } from '#lib/listings.js';
 
 /** Sends a request to job-listing-app's REST API. */
 async function request(path: string, method = 'GET', body?: object): Promise<Response> {
@@ -29,8 +29,8 @@ const get = async <T>(path: string): Promise<T> => (await request(path)).json();
 
 export const getStatus = () => get<Status>('status');
 
-export const listJobs = (q: string, show: Show) =>
-	get<{ total: number; jobs: JobSummary[] }>(`jobs?${new URLSearchParams({ q, show })}`);
+export const listJobs = (q: string, show: Show, sort: Sort) =>
+	get<{ total: number; jobs: JobSummary[] }>(`jobs?${new URLSearchParams({ q, show, sort })}`);
 
 export const getJob = (id: number) => get<JobDetail>(`jobs/${id}`);
 
