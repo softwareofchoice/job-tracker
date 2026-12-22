@@ -1,7 +1,7 @@
 # job-tracker
 
 A SvelteKit app for tracking job applications, backed by Postgres. Each application has a job title, company,
-application date, posting URL, a PDF of the job posting, and the resume used (PDF, DOC, DOCX, ODT or RTF).
+application date, posting URL, a PDF of the job posting, and the resume used (PDF, DOC, DOCX, ODT or RTF). It can also find jobs to apply for.
 
 Uploaded files (up to 10 MB each) are stored in Postgres, so backing up the database backs up everything.
 
@@ -36,10 +36,18 @@ Open <http://localhost:5173>. To use your own Postgres instead, skip the `docker
 For a production build without Docker, run `npm run build` and then `npm start` (port 3000). `ORIGIN` in `.env`
 must match the address in your browser, or saving forms is rejected.
 
-## Link from other apps
+## Find jobs
 
-`/applications/new` accepts `job_title`, `company_name` and `url` in its address and fills in the form.
-[job-listing-app](https://github.com/softwareofchoice/job-listing-app) uses this for its "Track this job" button.
+**Find jobs** shows recent openings that match your settings, ranked against your resume. The jobs come from
+[job-listing-app](https://github.com/softwareofchoice/job-listing-app), a separate REST API: follow its README to set
+it up and start it with Docker. Everything else here works without it.
+
+**Track this job** opens the new application form with the title, company and URL filled in. Any link can do the same,
+by adding `job_title`, `company_name` and `url` to the address of `/applications/new`.
+
+In Docker the two apps reach each other through a network called `job-apps`. They can start in any order. Whichever
+starts second prints a warning that the network was not created for it, which is expected. Outside Docker, set
+`JOB_LISTINGS_URL` in `.env` if the API is not at <http://localhost:8000>.
 
 ## Database
 

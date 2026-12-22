@@ -11,8 +11,10 @@ services:
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-jobtracker}:${POSTGRES_PASSWORD:-jobtracker}@db:5432/${POSTGRES_DB:-jobtracker}
       ORIGIN: http://localhost:${APP_PORT:-3000}
+      JOB_LISTINGS_URL: http://job-listing-api:8000
     ports:
       - "127.0.0.1:${APP_PORT:-3000}:3000"
+    networks: [default, job-apps]
 
   db:
     image: postgres:17-alpine
@@ -34,3 +36,8 @@ services:
 
 volumes:
   db-data:
+
+networks:
+  # Shared with job-listing-app, the API behind "Find jobs". Whichever starts first creates it.
+  job-apps:
+    name: job-apps
