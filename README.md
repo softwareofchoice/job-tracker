@@ -36,6 +36,11 @@ Open <http://localhost:5173>. To use your own Postgres instead, skip the `docker
 For a production build without Docker, run `npm run build` and then `npm start` (port 3000). `ORIGIN` in `.env`
 must match the address in your browser, or saving forms is rejected.
 
+## Link from other apps
+
+`/applications/new` accepts `job_title`, `company_name` and `url` in its address and fills in the form.
+[job-listing-app](https://github.com/softwareofchoice/job-listing-app) uses this for its "Track this job" button.
+
 ## Database
 
 The schema lives in numbered SQL files in `db/migrations`. The app runs any new ones at startup, in order, and records
