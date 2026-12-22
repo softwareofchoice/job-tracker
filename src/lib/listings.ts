@@ -3,6 +3,9 @@
 export const SHOW = { new: 'New', open: 'All open', hidden: 'Hidden', closed: 'Closed' };
 export type Show = keyof typeof SHOW;
 
+export const SORT = { fit: 'Best fit', newest: 'Newest posted' };
+export type Sort = keyof typeof SORT;
+
 export interface JobSummary {
 	id: number;
 	title: string;
