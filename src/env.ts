@@ -10,5 +10,9 @@ export const variables = defineEnvVars({
 			if (!value) throw new Error('DATABASE_URL must be set (see .env.example)');
 			return value;
 		}
+	},
+	JOB_LISTINGS_URL: {
+		description: 'Address of the job-listing-app API',
+		schema: (value) => (value || 'http://localhost:8000').replace(/\/+$/, '')
 	}
 });

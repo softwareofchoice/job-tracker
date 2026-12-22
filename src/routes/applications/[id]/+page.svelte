@@ -18,7 +18,7 @@
 	{#key data.application.id}
 		<ApplicationForm
 			application={data.application}
-			submitted={form?.fields}
+			initial={form?.fields}
 			errors={form?.errors}
 			action="?/save"
 		/>

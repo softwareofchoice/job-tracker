@@ -13,12 +13,12 @@
 
 	interface Props {
 		application?: Application;
-		/** Values from a rejected submission, shown again when JavaScript is off. */
-		submitted?: ApplicationFields;
+		/** Starting values: a prefilled link, or a rejected submission when JavaScript is off. */
+		initial?: ApplicationFields;
 		errors?: FieldErrors;
 		action?: string;
 	}
-	let { application, submitted, errors = {}, action }: Props = $props();
+	let { application, initial, errors = {}, action }: Props = $props();
 
 	let fields = $state(
 		untrack(() => ({
@@ -27,7 +27,7 @@
 			applied_on: '',
 			url: '',
 			...application,
-			...submitted
+			...initial
 		}))
 	);
 	let saving = $state(false);
