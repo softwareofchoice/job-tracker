@@ -52,8 +52,35 @@ export interface Status {
 	config_problem: string | null;
 }
 
+export const SERVICES = { greenhouse: 'Greenhouse', lever: 'Lever', ashby: 'Ashby' };
+export type Service = keyof typeof SERVICES;
+
+export const COMPANY_SORT = { name: 'Name', newest: 'Newest found' };
+export type CompanySort = keyof typeof COMPANY_SORT;
+
+export const ORIGIN = { own: 'Your config', built_in: 'Built-in list', found: 'Found' };
+
+export interface Company {
+	source: Service;
+	board: string;
+	name: string;
+	url: string;
+	origin: keyof typeof ORIGIN;
+	/** Null for companies that are only in config.yaml or the built-in list. */
+	added_at: string | null;
+	last_read_at: string | null;
+}
+
+export interface CompanyList {
+	total: number;
+	page: number;
+	pages: number;
+	companies: Company[];
+	config_problem: string | null;
+}
+
 export interface JobsPipeTotals {
-	source: string;
+	source: Service;
 	jobs: number;
 	new_companies: number;
 	checked_at: string;

@@ -26,7 +26,7 @@
 
 <div class="top">
 	<h1>Find jobs</h1>
-	<a href="/jobs/companies">New companies</a>
+	<a href="/jobs/companies">Companies</a>
 	<form method="POST" action="?/scan&{query}" {@attach fromAction(enhance)}>
 		<button class="button" disabled={scanning}>{scanning ? 'Scanning…' : 'Scan now'}</button>
 	</form>
