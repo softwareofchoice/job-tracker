@@ -26,8 +26,8 @@ A SvelteKit and Postgres app with two parts:
 - Both apps declare the Docker network `job-apps`, so they can start in any order. The warning this prints is expected.
 - Forms also work without JavaScript.
 
-- `aws/` sets up one RDS server for both apps. Connections check the certificate against `db/aws-rds-ca.pem`, AWS's own
-  list, which job-listing-app also has a copy of.
+- `REMOTE_DATABASE_URL` points Compose at a hosted database (`docs/neon.md`, for both apps). Neon only sleeps when nothing
+  uses it, so idle connections are closed and nothing may query on a timer.
 
 ## Conventions
 
