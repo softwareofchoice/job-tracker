@@ -26,6 +26,9 @@ A SvelteKit and Postgres app with two parts:
 - Both apps declare the Docker network `job-apps`, so they can start in any order. The warning this prints is expected.
 - Forms also work without JavaScript.
 
+- `aws/` sets up one RDS server for both apps. Connections check the certificate against `db/aws-rds-ca.pem`, AWS's own
+  list, which job-listing-app also has a copy of.
+
 ## Conventions
 
 - Svelte 5 runes, tabs, few comments, plain words in messages to the user.

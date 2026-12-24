@@ -76,6 +76,8 @@ ALTER TABLE applications ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT '
 
 Do not put `BEGIN` or `COMMIT` in these files; both methods already run them in a transaction.
 
+To keep the database on AWS and use it from several computers, see [aws/README.md](aws/README.md).
+
 Back up and restore:
 
 ```bash
