@@ -79,12 +79,56 @@ Do not put `BEGIN` or `COMMIT` in these files; both methods already run them in 
 To keep the database on Neon, a hosted Postgres that sleeps when idle, and use it from several computers, see
 [docs/neon.md](docs/neon.md).
 
-Back up and restore:
+Back up and restore the local database:
 
 ```bash
 docker compose exec -T db pg_dump -U jobtracker -Fc jobtracker > backup.dump
 docker compose exec -T db pg_restore -U jobtracker -d jobtracker --clean --if-exists < backup.dump
 ```
+
+### Go back from Neon to the local database
+
+Do this in the folder of each app you want to move back. It works the same for job-tracker and job-listing-app, and one
+can stay on Neon while the other is local.
+
+The local database still has the data from before the move. To bring over what was saved on Neon since, first stop the
+app and copy it. **This replaces everything in the local database.** Skip it to keep the old local data.
+
+1. Save the data from Neon. Put that app's connection string, the value of `REMOTE_DATABASE_URL`, between the single
+   quotes. If the value refers to another line of `.env`, use the address from that line.
+
+   ```bash
+   docker compose stop app
+   docker run --rm postgres:18-alpine pg_dump -Fc --no-owner --no-acl -n public 'CONNECTION_STRING' > from-neon.dump
+   ```
+
+2. If that showed no errors, load it into the local database. For job-tracker:
+
+   ```bash
+   docker compose up -d --wait db
+   docker compose exec -T db pg_restore -U jobtracker -d jobtracker --no-owner --no-acl --clean --if-exists --exit-on-error --single-transaction < from-neon.dump
+   ```
+
+   For job-listing-app:
+
+   ```bash
+   docker compose up -d --wait db
+   docker compose exec -T db pg_restore -U joblistings -d joblistings --no-owner --no-acl --clean --if-exists --exit-on-error --single-transaction < from-neon.dump
+   ```
+
+Then switch the app over:
+
+1. In `.env`, delete the `REMOTE_DATABASE_URL` line or put `#` in front of it.
+2. Restart the app:
+
+   ```bash
+   docker compose up --build -d
+   ```
+
+If you also run job-tracker with `npm run dev` or `npm start`, set `DATABASE_URL` in its `.env` back to
+`postgres://jobtracker:jobtracker@localhost:5432/jobtracker`, or it keeps using Neon.
+
+The data on Neon stays there until you delete the project. To use Neon again, put the line back and restart.
 
 ## Checks
 

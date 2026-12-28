@@ -46,9 +46,9 @@ Update or remove this section when it changes.
   database had no applications. The local `db` container still runs, unused.
 - `.env` holds the Neon values. Never print them. `REMOTE_DATABASE_URL` there refers to `DATABASE_URL_UNPOOLED`.
   `DATABASE_URL` is the same live database, so `npm run dev` changes real data.
-- **job-listing-app still uses its local database** (checkout in `../job-listing-app`, on `main`, which has the Neon
-  changes). Next step, once the user agrees: create a second project called `job-listing-app` in the same organization
-  and region, copy the data as in `docs/neon.md`, and set its `REMOTE_DATABASE_URL`.
+- **job-listing-app runs on Neon too** (checkout in `../job-listing-app`, on `main`): project `job-listing-app`
+  (`lingering-scene-36456472`), same organization and region. Its data was copied on 2026-12-28 and every table matched.
+  Its local `db` container still runs, unused, with the old data.
 - Both folders have a `backup-before-neon.dump` of the local databases (not in Git).
 - The daily scan is off on purpose: scans start only from **Scan now**.
 - The Neon work here is on `claude/zealous-bohr-yezakh`, not merged into `main`, and has no pull request.
@@ -59,4 +59,4 @@ On the owner's computer (WSL):
 - Node is not installed. Run npm through Docker:
   `docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -v "$PWD":/w -w /w node:22-alpine npm test`
 - The Neon CLI is `~/.local/bin/neon`, already signed in. `neon init` and `neon plugins` fail without Node.
-- The Neon plugin for Claude Code is installed. Its MCP server needs a sign-in through `/mcp`.
+- The Neon plugin for Claude Code is installed, and its MCP server is signed in. It can change the live database.
