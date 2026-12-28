@@ -1,7 +1,8 @@
 import postgres from 'postgres';
 import { DATABASE_URL } from '$app/env/private';
 
-export const sql = postgres(DATABASE_URL, { onnotice: () => {} });
+// A hosted database that sleeps when idle would otherwise cut unused connections itself.
+export const sql = postgres(DATABASE_URL, { onnotice: () => {}, idle_timeout: 60 });
 
 const migrations = import.meta.glob<string>('/db/migrations/*.sql', {
 	query: '?raw',

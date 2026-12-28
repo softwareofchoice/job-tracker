@@ -17,6 +17,8 @@
 		"test": "vitest run"
 	},
 	"devDependencies": {
+		"@neon/config": "^1.20.0",
+		"@neon/env": "^2.2.1",
 		"@sveltejs/adapter-node": "^6.0.7",
 		"@sveltejs/kit": "^3.2.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",

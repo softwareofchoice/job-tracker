@@ -9,7 +9,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER:-jobtracker}:${POSTGRES_PASSWORD:-jobtracker}@db:5432/${POSTGRES_DB:-jobtracker}
+      DATABASE_URL: ${REMOTE_DATABASE_URL:-postgres://${POSTGRES_USER:-jobtracker}:${POSTGRES_PASSWORD:-jobtracker}@db:5432/${POSTGRES_DB:-jobtracker}}
       ORIGIN: http://localhost:${APP_PORT:-3000}
       JOB_LISTINGS_URL: http://job-listing-api:8000
     ports:
