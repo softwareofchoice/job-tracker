@@ -15,7 +15,7 @@ The commands need Docker, and Mac, Linux or WSL.
 Each app needs its own, because both use a table with the same name.
 
 1. Sign up at <https://console.neon.tech>.
-2. Create a project called `job-tracker`. Choose Postgres 17 and a region near you.
+2. Create a project called `job-tracker`. Choose Postgres 18 and a region near you.
 3. Choose **Connect**, turn **Connection pooling** off, and copy the connection string. It looks like this:
 
    ```
@@ -44,7 +44,7 @@ docker compose exec -T db pg_dump -U jobtracker -Fc --no-owner --no-acl jobtrack
 Then load it. Put the connection string of the `job-tracker` project between the single quotes:
 
 ```bash
-docker run --rm -i postgres:17-alpine pg_restore --no-owner --no-acl --clean --if-exists --exit-on-error --single-transaction -d 'CONNECTION_STRING' < backup.dump
+docker run --rm -i postgres:18-alpine pg_restore --no-owner --no-acl --clean --if-exists --exit-on-error --single-transaction -d 'CONNECTION_STRING' < backup.dump
 ```
 
 In the job-listing-app folder, do the same with the connection string of the `job-listing-app` project:
@@ -58,7 +58,7 @@ docker compose exec -T db pg_dump -U joblistings -Fc --no-owner --no-acl joblist
 ```
 
 ```bash
-docker run --rm -i postgres:17-alpine pg_restore --no-owner --no-acl --clean --if-exists --exit-on-error --single-transaction -d 'CONNECTION_STRING' < backup.dump
+docker run --rm -i postgres:18-alpine pg_restore --no-owner --no-acl --clean --if-exists --exit-on-error --single-transaction -d 'CONNECTION_STRING' < backup.dump
 ```
 
 `--clean` replaces what is in the Neon database, so only run this before you start using it.
@@ -96,5 +96,5 @@ the other computer's settings, and pays to rank jobs again.
 The free plan can only go back 6 hours, so save a copy now and then, with each app's connection string:
 
 ```bash
-docker run --rm postgres:17-alpine pg_dump -Fc --no-owner --no-acl 'CONNECTION_STRING' > backup.dump
+docker run --rm postgres:18-alpine pg_dump -Fc --no-owner --no-acl 'CONNECTION_STRING' > backup.dump
 ```
