@@ -17,8 +17,10 @@
 		initial?: ApplicationFields;
 		errors?: FieldErrors;
 		action?: string;
+		/** Offers to attach the resume that resume-rounder made for this job. */
+		tailored?: boolean;
 	}
-	let { application, initial, errors = {}, action }: Props = $props();
+	let { application, initial, errors = {}, action, tailored }: Props = $props();
 
 	let fields = $state(
 		untrack(() => ({
@@ -94,6 +96,13 @@
 				<label><input type="checkbox" name="remove_{kind}" /> Remove</label>
 			</p>
 		{/if}
+		{#if kind === 'resume' && tailored}
+			<p class="current">
+				<label>
+					<input type="checkbox" name="use_tailored" checked /> Attach the tailored resume
+				</label>
+			</p>
+		{/if}
 		<input
 			id={name}
 			{name}
@@ -104,7 +113,11 @@
 			aria-describedby="{name}-hint{message ? ` ${name}-error` : ''}"
 		/>
 		<p class="hint" id="{name}-hint">
-			{ACCEPT[kind].join(', ')} up to {MAX_FILE_MB} MB.{current ? ' Replaces the current file.' : ''}
+			{ACCEPT[kind].join(', ')} up to {MAX_FILE_MB} MB.{current
+				? ' Replaces the current file.'
+				: kind === 'resume' && tailored
+					? ' Used instead of the tailored resume.'
+					: ''}
 		</p>
 		{#if message}<p class="error" id="{name}-error">{message}</p>{/if}
 	</div>

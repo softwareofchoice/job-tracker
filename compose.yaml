@@ -12,6 +12,7 @@ services:
       DATABASE_URL: ${REMOTE_DATABASE_URL:-postgres://${POSTGRES_USER:-jobtracker}:${POSTGRES_PASSWORD:-jobtracker}@db:5432/${POSTGRES_DB:-jobtracker}}
       ORIGIN: http://localhost:${APP_PORT:-3000}
       JOB_LISTINGS_URL: http://job-listing-api:8000
+      RESUME_ROUNDER_URL: http://resume-rounder-api:8000
     ports:
       - "127.0.0.1:${APP_PORT:-3000}:3000"
     networks: [default, job-apps]
@@ -38,6 +39,7 @@ volumes:
   db-data:
 
 networks:
-  # Shared with job-listing-app, the API behind "Find jobs". Whichever starts first creates it.
+  # Shared with job-listing-app and resume-rounder, the APIs behind "Find jobs". Whichever
+  # starts first creates it.
   job-apps:
     name: job-apps

@@ -35,6 +35,7 @@
 
 	<div class="actions">
 		<a class="button" href={job.url} target="_blank" rel="noopener noreferrer">View posting</a>
+		<a class="button secondary" href="/jobs/{job.id}/resume">Tailor my resume</a>
 		<a class="button secondary" href={trackUrl(job)}>Track this job</a>
 		<HideButton id={job.id} hidden={job.hidden} action="?/hide" />
 	</div>

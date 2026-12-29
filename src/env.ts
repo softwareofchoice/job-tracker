@@ -14,5 +14,9 @@ export const variables = defineEnvVars({
 	JOB_LISTINGS_URL: {
 		description: 'Address of the job-listing-app API',
 		schema: (value) => (value || 'http://localhost:8000').replace(/\/+$/, '')
+	},
+	RESUME_ROUNDER_URL: {
+		description: 'Address of the resume-rounder API',
+		schema: (value) => (value || 'http://localhost:8001').replace(/\/+$/, '')
 	}
 });
