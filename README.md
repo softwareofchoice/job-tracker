@@ -42,6 +42,9 @@ must match the address in your browser, or saving forms is rejected.
 [job-listing-app](https://github.com/softwareofchoice/job-listing-app), a separate REST API: follow its README to set
 it up and start it with Docker. Everything else here works without it.
 
+**Scan now** looks for new jobs and ranks them. **Rank saved jobs** only ranks the ones already found that have no
+up-to-date score.
+
 **Track this job** opens the new application form with the title, company and URL filled in. Any link can do the same,
 by adding `job_title`, `company_name` and `url` to the address of `/applications/new`.
 

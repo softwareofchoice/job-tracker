@@ -49,5 +49,7 @@ export const getJobsPipe = () => get<JobsPipeTotals[]>('jobspipe');
 
 export const startScan = () => request('scans', 'POST');
 
+export const startRanking = () => request('rankings', 'POST');
+
 export const setHidden = (id: number, hidden: boolean) =>
 	request(`jobs/${id}`, 'PATCH', { hidden });
