@@ -9,5 +9,9 @@
 
 <div class="narrow">
 	<h1>Add application</h1>
-	<ApplicationForm initial={form?.fields ?? data.prefill} errors={form?.errors} />
+	<ApplicationForm
+		initial={form?.fields ?? data.prefill}
+		errors={form?.errors}
+		tailored={data.tailored}
+	/>
 </div>

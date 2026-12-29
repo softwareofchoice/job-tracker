@@ -48,9 +48,14 @@ up-to-date score.
 **Track this job** opens the new application form with the title, company and URL filled in. Any link can do the same,
 by adding `job_title`, `company_name` and `url` to the address of `/applications/new`.
 
-In Docker the two apps reach each other through a network called `job-apps`. They can start in any order. Whichever
-starts second prints a warning that the network was not created for it, which is expected. Outside Docker, set
-`JOB_LISTINGS_URL` in `.env` if the API is not at <http://localhost:8000>.
+**Tailor my resume** on a job compares your resume with the posting and suggests weak bullet points to leave out. You can
+change every choice, download the result as PDF or Word, and attach it to the application. This needs
+[resume-rounder](https://github.com/softwareofchoice/resume-rounder), another separate REST API.
+
+In Docker the apps reach each other through a network called `job-apps`. They can start in any order. Each one
+after the first prints a warning that the network was not created for it, which is expected. Outside Docker, set
+`JOB_LISTINGS_URL` and `RESUME_ROUNDER_URL` in `.env` if the APIs are not at <http://localhost:8000> and
+<http://localhost:8001>.
 
 ## Database
 

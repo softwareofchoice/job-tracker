@@ -1,3 +1,4 @@
+import { error } from '@sveltejs/kit';
 import type { TransactionSql } from 'postgres';
 import type { Application, FileKind } from '#lib/types.js';
 import { sql } from './db.js';
@@ -101,4 +102,9 @@ export async function getFile(id: number, kind: FileKind) {
 export function parseId(value: string): number | null {
 	const id = Number(value);
 	return /^\d+$/.test(value) && id <= 2147483647 ? id : null;
+}
+
+/** For the job pages: anything that cannot be a row id is simply not found. */
+export function requireId(value: string): number {
+	return parseId(value) ?? error(404, 'Job not found');
 }

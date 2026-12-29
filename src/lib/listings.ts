@@ -97,7 +97,7 @@ export const describeJob = (job: JobSummary) =>
 		.join(' · ');
 
 /** The new application form, filled in with this job. */
-export const trackUrl = (job: JobSummary) =>
+export const trackUrl = (job: Pick<JobSummary, 'title' | 'company' | 'url'>) =>
 	`/applications/new?${new URLSearchParams({
 		job_title: job.title,
 		company_name: job.company,

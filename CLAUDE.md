@@ -12,6 +12,8 @@ A SvelteKit and Postgres app with two parts:
 
 - `src/lib/server/listings.ts`: every call to the job-listing-app API. `src/lib/listings.ts`: its types and text.
   When the API changes, update these together with `app/api.py` there.
+- `src/lib/server/rounder.ts` and `src/lib/rounder.ts`: the same for
+  [resume-rounder](https://github.com/softwareofchoice/resume-rounder), which tailors the resume to a job.
 - `src/lib/server/applications.ts`: all SQL. `validation.ts`: form and file checks.
 - `src/env.ts`: environment variables. Compose sets `DATABASE_URL` and `JOB_LISTINGS_URL` itself, because the values in
   `.env` are for running outside Docker.
@@ -21,9 +23,9 @@ A SvelteKit and Postgres app with two parts:
 ## Decisions to keep
 
 - There is no login, so ports are only published on `127.0.0.1`.
-- The browser never calls job-listing-app. The server does, and SvelteKit refuses form posts from other websites.
-- Everything except Find jobs must work while job-listing-app is off.
-- Both apps declare the Docker network `job-apps`, so they can start in any order. The warning this prints is expected.
+- The browser never calls job-listing-app or resume-rounder. The server does, and SvelteKit refuses form posts from other websites.
+- Everything except Find jobs must work while job-listing-app is off, and only `/jobs/{id}/resume` needs resume-rounder.
+- All three apps declare the Docker network `job-apps`, so they can start in any order. The warning this prints is expected.
 - Forms also work without JavaScript.
 - `REMOTE_DATABASE_URL` points Compose at a hosted database (`docs/neon.md`, for both apps). Neon only sleeps when nothing
   uses it, so idle connections are closed and nothing may query on a timer.
