@@ -26,7 +26,6 @@ export interface TailoredResume {
 	/** The resume in config.yaml has changed since. */
 	outdated: boolean;
 	pages: number;
-	page_limit: number;
 	/** In the original resume, but not in this one. */
 	missing_words: string[];
 	sections: { heading: string; entries: ResumeEntry[] }[];

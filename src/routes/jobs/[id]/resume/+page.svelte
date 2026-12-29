@@ -68,14 +68,13 @@
 	{#if resume && entries.length && !running}
 		<section class="card">
 			<h2>Tailored resume</h2>
-			<p class={resume.pages > resume.page_limit ? 'warning' : undefined}>
-				{resume.pages}
-				{resume.pages === 1 ? 'page' : 'pages'}.
-				{#if resume.pages > resume.page_limit}
-					The guidelines suggest {resume.page_limit} for your years of experience. Untick more bullet points
-					to shorten it.
-				{/if}
-			</p>
+			{#if resume.pages > 1}
+				<p class="warning">
+					{resume.pages} pages, even with the smallest layout. Untick more bullet points to fit one page.
+				</p>
+			{:else}
+				<p>Fits on one page.</p>
+			{/if}
 			{#if resume.missing_words.length}
 				<p class="warning">
 					These words from your resume are not in the tailored one, so check it before you send it:
