@@ -36,6 +36,8 @@ export interface JobDetail extends JobSummary {
 
 export interface Scan {
 	status: 'running' | 'done' | 'failed';
+	/** Ranked the saved jobs without looking for new ones. */
+	rank_only: boolean;
 	finished_at: string | null;
 	boards_total: number;
 	boards_done: number;
@@ -107,6 +109,7 @@ export function describeScan(scan: Scan) {
 	const progress = `${n(scan.fetched)} jobs read, ${n(scan.matched)} matched`;
 	const ranked = `, ${scan.ranked} of ${scan.to_rank} ranked`;
 	if (scan.status === 'running') {
+		if (scan.rank_only) return `Ranking saved jobs: ${scan.ranked} of ${scan.to_rank} ranked.`;
 		if (!scan.boards_total) return 'Scanning: checking for new companies.';
 		const boards = `${n(scan.boards_done)} of ${n(scan.boards_total)} companies checked`;
 		return `Scanning: ${boards}, ${progress}${scan.to_rank ? ranked : ''}.`;
@@ -115,5 +118,12 @@ export function describeScan(scan: Scan) {
 		scan.finished_at &&
 		new Date(scan.finished_at).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
 	const result = scan.status === 'done' ? 'finished' : 'stopped early';
+	if (scan.rank_only) {
+		const outcome =
+			scan.status === 'done' && !scan.to_rank
+				? 'all scores were already up to date'
+				: `${scan.ranked} of ${scan.to_rank} ranked`;
+		return `Ranking saved jobs ${result} ${finished ?? ''}: ${outcome}.`;
+	}
 	return `Last scan ${result} ${finished ?? ''}: ${n(scan.boards_done)} companies checked, ${progress}${ranked}.`;
 }

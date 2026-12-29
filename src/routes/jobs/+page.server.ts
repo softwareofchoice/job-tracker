@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { SHOW, SORT, type Show, type Sort } from '#lib/listings.js';
 import { parseId } from '#lib/server/applications.js';
-import { getStatus, listJobs, setHidden, startScan } from '#lib/server/listings.js';
+import { getStatus, listJobs, setHidden, startRanking, startScan } from '#lib/server/listings.js';
 import type { Actions, PageServerLoad } from './$types';
 
 const isShow = (value: string | null): value is Show =>
@@ -22,6 +22,9 @@ export const load: PageServerLoad = async ({ url }) => {
 export const actions: Actions = {
 	scan: async () => {
 		await startScan();
+	},
+	rank: async () => {
+		await startRanking();
 	},
 	hide: async ({ request }) => {
 		const form = await request.formData();

@@ -16,6 +16,7 @@ const job: JobSummary = {
 };
 const scan: Scan = {
 	status: 'running',
+	rank_only: false,
 	finished_at: null,
 	boards_total: 0,
 	boards_done: 0,
@@ -47,4 +48,13 @@ it('describes each stage of a scan', () => {
 	expect(describeScan({ ...reading, to_rank: 5, ranked: 2 })).toContain('2 of 5 ranked');
 	const failed: Scan = { ...reading, status: 'failed', finished_at: '2026-12-15T12:00:00Z' };
 	expect(describeScan(failed)).toContain('stopped early Dec 15, 2026');
+});
+
+it('describes ranking without a scan', () => {
+	const ranking: Scan = { ...scan, rank_only: true, to_rank: 12, ranked: 3 };
+	expect(describeScan(ranking)).toBe('Ranking saved jobs: 3 of 12 ranked.');
+	const done: Scan = { ...ranking, status: 'done', finished_at: '2026-12-15T12:00:00Z' };
+	expect(describeScan({ ...done, ranked: 12 })).toContain('12 of 12 ranked');
+	expect(describeScan({ ...done, to_rank: 0, ranked: 0 })).toContain('already up to date');
+	expect(describeScan({ ...done, status: 'failed' })).toContain('stopped early');
 });

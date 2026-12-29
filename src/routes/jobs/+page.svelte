@@ -27,8 +27,19 @@
 <div class="top">
 	<h1>Find jobs</h1>
 	<a href="/jobs/companies">Companies</a>
+	<form method="POST" action="?/rank&{query}" {@attach fromAction(enhance)}>
+		<button
+			class="button secondary"
+			disabled={scanning}
+			title="Ranks jobs without an up-to-date score. Does not look for new jobs."
+		>
+			{scanning && scan?.rank_only ? 'Ranking…' : 'Rank saved jobs'}
+		</button>
+	</form>
 	<form method="POST" action="?/scan&{query}" {@attach fromAction(enhance)}>
-		<button class="button" disabled={scanning}>{scanning ? 'Scanning…' : 'Scan now'}</button>
+		<button class="button" disabled={scanning}>
+			{scanning && !scan?.rank_only ? 'Scanning…' : 'Scan now'}
+		</button>
 	</form>
 </div>
 
